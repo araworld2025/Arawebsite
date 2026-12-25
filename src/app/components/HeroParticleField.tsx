@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import svgPaths from "@/imports/Frame13640/svg-4bw8vxn8mh";
 
-type ParticleGlyphName =
+export type ParticleGlyphName =
   | "lime-ring"
   | "peach-line"
   | "cyan-line"
@@ -21,7 +21,7 @@ type Particle = {
   spread: number;
 };
 
-const GLYPH_METRICS: Record<ParticleGlyphName, { width: number; height: number; rotation: number }> = {
+export const GLYPH_METRICS: Record<ParticleGlyphName, { width: number; height: number; rotation: number }> = {
   "lime-ring": { width: 81.004, height: 81.004, rotation: 111.31 },
   "peach-line": { width: 52.138, height: 17.324, rotation: 175.15 },
   "cyan-line": { width: 52.138, height: 17.324, rotation: 145.37 },
@@ -30,6 +30,8 @@ const GLYPH_METRICS: Record<ParticleGlyphName, { width: number; height: number; 
   "coral-line": { width: 75.475, height: 25.078, rotation: 58.45 },
   "teal-arc": { width: 42.635, height: 31.66, rotation: -31.55 },
 };
+
+export const PARTICLE_GLYPHS = Object.keys(GLYPH_METRICS) as ParticleGlyphName[];
 
 const PARTICLE_BASE_EXTENT = 44;
 const PARTICLE_SCALE_MIN = 0.7;
@@ -121,7 +123,7 @@ function particleStyle(particle: Particle, index: number): ParticleStyle {
   };
 }
 
-function ParticleGlyph({ glyph }: { glyph: ParticleGlyphName }) {
+export function ParticleGlyph({ glyph }: { glyph: ParticleGlyphName }) {
   switch (glyph) {
     case "lime-ring":
       return (

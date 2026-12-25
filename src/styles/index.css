@@ -479,6 +479,158 @@ h6,
   }
 }
 
+/* --- Hero interaction (HeroInteractionLayer) -------------------------------
+   Pointer parallax uses the independent `translate` property, driven by
+   --ara-hero-px / --ara-hero-py (each -1..1), so it layers on top of the intro
+   animations that own `transform`. The circle sits furthest back and drifts
+   against the pointer; the boy and his particle stream come forward. */
+.ara-hero-visual {
+  --ara-hero-px: 0;
+  --ara-hero-py: 0;
+}
+
+.ara-hero-circle {
+  translate: calc(var(--ara-hero-px) * -16px) calc(var(--ara-hero-py) * -12px);
+}
+
+.ara-hero-child-figure {
+  translate: calc(var(--ara-hero-px) * 10px) calc(var(--ara-hero-py) * 6px);
+}
+
+.ara-hero-particle-field {
+  translate: calc(var(--ara-hero-px) * 14px) calc(var(--ara-hero-py) * 10px);
+}
+
+.ara-hero-visual--interactive,
+.ara-hero-visual--interactive * {
+  pointer-events: none;
+}
+
+.ara-hero-visual--interactive .ara-hero-hit-zone {
+  cursor: pointer;
+  left: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  top: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.ara-hero-interaction-layer {
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+
+.ara-hero-burst-piece {
+  animation: ara-hero-burst var(--burst-duration) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.ara-hero-burst-piece svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+@keyframes ara-hero-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(var(--burst-dx), var(--burst-dy)) rotate(calc(var(--burst-spin) * 0.6)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--burst-dx) * 1.1), calc(var(--burst-dy) + 70px)) rotate(var(--burst-spin)) scale(0.6);
+  }
+}
+
+.ara-hero-tap-hint {
+  background: #ffffff;
+  border-radius: 999px;
+  bottom: 24%;
+  box-shadow: 0 6px 18px rgba(45, 37, 29, 0.14);
+  color: #00a193;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  left: 72%;
+  opacity: 0;
+  padding: 8px 14px;
+  position: absolute;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.ara-hero-tap-hint[data-visible="true"] {
+  animation: ara-hero-hint-bob 1.8s ease-in-out 0.4s infinite;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes ara-hero-hint-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* Headline letters hop and pick up a brand colour as the pointer passes over
+   them. `translate` keeps clear of the intro animation's held `transform`. */
+@media (hover: hover) and (pointer: fine) {
+  .ara-hero-headline-char {
+    transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.6s ease;
+  }
+
+  .ara-hero-headline-char:hover {
+    transition: translate 0.12s ease-out, color 0.12s ease-out;
+    translate: 0 -0.14em;
+  }
+
+  .ara-hero-headline-char:nth-child(4n + 1):hover {
+    color: #00a193;
+  }
+
+  .ara-hero-headline-char:nth-child(4n + 2):hover {
+    color: #fd9e11;
+  }
+
+  .ara-hero-headline-char:nth-child(4n + 3):hover {
+    color: #0096c0;
+  }
+
+  .ara-hero-headline-char:nth-child(4n):hover {
+    color: #6b9000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ara-hero-circle,
+  .ara-hero-child-figure,
+  .ara-hero-particle-field,
+  .ara-hero-headline-char,
+  .ara-hero-headline-char:hover {
+    translate: none;
+  }
+
+  .ara-hero-tap-hint {
+    display: none;
+  }
+}
+
 @keyframes ara-particle-flight {
   0% {
     opacity: 0;
