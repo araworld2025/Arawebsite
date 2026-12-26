@@ -118,6 +118,10 @@ h6,
   font-family: 'DM Sans', sans-serif;
 }
 
+[class*="Nunito"] {
+  font-family: 'Nunito', sans-serif;
+}
+
 [class*="Inter"] {
   font-family: 'Inter', sans-serif;
 }
