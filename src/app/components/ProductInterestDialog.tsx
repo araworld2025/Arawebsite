@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { PRODUCT_CTA_EVENT, featuredProduct, featuredProductStage } from "@/config/featuredProduct";
+import { nextProducts, type NextProductId, type ProductCtaDetail } from "@/config/nextProducts";
 import { audiences, childAgeRanges, countries, desiredLanguages, submitLead } from "@/services/leads";
 import { NewsletterField, NewsletterSelectField, NewsletterSubmitButton } from "@/app/components/site/NewsletterFormFields";
 
@@ -9,9 +10,16 @@ export function ProductInterestDialog() {
   const [message, setMessage] = useState("");
   const [language, setLanguage] = useState(featuredProduct.language);
   const [audience, setAudience] = useState("");
+  const [nextProduct, setNextProduct] = useState<NextProductId | "">("");
 
   useEffect(() => {
-    const show = () => { setOpen(true); setStatus("idle"); setMessage(""); };
+    const show = (event: Event) => {
+      const detail = (event as CustomEvent<ProductCtaDetail | null>).detail;
+      setNextProduct(detail?.nextProduct ?? "");
+      setOpen(true);
+      setStatus("idle");
+      setMessage("");
+    };
     window.addEventListener(PRODUCT_CTA_EVENT, show);
     return () => window.removeEventListener(PRODUCT_CTA_EVENT, show);
   }, []);
@@ -37,12 +45,13 @@ export function ProductInterestDialog() {
         desiredLanguage: language,
         otherLanguage: String(data.get("otherLanguage") || ""),
         audience,
+        nextProduct,
         childAgeRange: String(data.get("childAgeRange") || ""),
         newsletterConsent: data.get("newsletterConsent") === "on",
         website: String(data.get("website") || ""),
       });
       setStatus("success");
-      setMessage("Thanks — your interest has been recorded. We’ll email you when paid preorder opens.");
+      setMessage((nextProduct ? "Thanks. Your vote is in and you’re on the list." : "Thanks — your interest has been recorded.") + " We’ll email you when paid preorder opens.");
       form.reset();
       setLanguage(featuredProduct.language);
       setAudience("");
@@ -60,7 +69,7 @@ export function ProductInterestDialog() {
           <div className="min-w-0">
             <p className="mb-[12px] font-['Nunito:SemiBold',sans-serif] text-[length:var(--ara-text-small)] font-semibold uppercase leading-[1.5] tracking-[var(--ara-tracking-eyebrow)] text-[#00a193]">{featuredProduct.language} book</p>
             <h2 id="interest-title" className="font-['DM_Sans:Bold',sans-serif] text-[length:var(--ara-text-heading-medium)] font-bold leading-none tracking-[var(--ara-tracking-heading-medium)] text-[#2d251d]">{featuredProductStage.cta}</h2>
-            <p className="mt-[12px] font-['Nunito:Regular',sans-serif] text-[length:var(--ara-text-body)] leading-[1.5] text-[#554739]">{featuredProductStage.note}</p>
+            <p className="mt-[12px] font-['Nunito:Regular',sans-serif] text-[length:var(--ara-text-body)] leading-[1.5] text-[#554739]">{nextProduct !== "" && "Join the list to send your vote. "}{featuredProductStage.note}</p>
           </div>
           <button type="button" onClick={() => setOpen(false)} className="grid size-[48px] shrink-0 place-items-center rounded-full border border-[#dfdac9] font-['Inter:Regular',sans-serif] text-[length:var(--ara-text-heading-small)] leading-none" aria-label="Close">×</button>
         </div>
@@ -69,6 +78,7 @@ export function ProductInterestDialog() {
             <NewsletterField align="left" required name="email" type="email" autoComplete="email" aria-label="Email address" placeholder="Type your email address here" />
             <NewsletterSelectField align="left" required name="residenceCountry" defaultValue="" aria-label="Country of residence"><option value="" disabled>What&apos;s your Country of Residence</option>{countries.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}</NewsletterSelectField>
             <NewsletterSelectField align="left" required name="desiredLanguage" value={language} onChange={e => setLanguage(e.target.value)} aria-label="Language you want">{desiredLanguages.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>
+            {nextProduct !== "" && <NewsletterSelectField align="left" name="nextProduct" value={nextProduct} onChange={e => setNextProduct(e.target.value as NextProductId)} aria-label="What you’d use first">{nextProducts.map(item => <option key={item.id} value={item.id}>I’d use this first: {item.label}</option>)}</NewsletterSelectField>}
             {language === "Other" && <NewsletterField align="left" required name="otherLanguage" aria-label="Which language?" placeholder="Which language?" />}
             <NewsletterSelectField align="left" required name="audience" value={audience} onChange={e => setAudience(e.target.value)} aria-label="Who is this for?"><option value="" disabled>Who is this for?</option>{audiences.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</NewsletterSelectField>
             {audience !== "" && audience !== "self" && <NewsletterSelectField align="left" required name="childAgeRange" defaultValue="" aria-label="How old are they?"><option value="" disabled>How old are they?</option>{childAgeRanges.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>}

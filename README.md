@@ -36,7 +36,8 @@ The preorder-interest form must contain these questions in this order:
 3. Desired child language (short answer)
 4. Other language (short answer, optional)
 5. Child age range (short answer; the API also records who the book is for here,
-   such as `3–5 (my child)`, `3–5 (gift)` or `Adult (for me)`)
+   such as `3–5 (my child)`, `3–5 (gift)` or `Adult (for me)`. A "Coming next" vote is added at the end, such as
+   `3–5 (my child); next: Flipcards`)
 6. Newsletter consent (short answer; the API submits `Yes` or `No`)
 
 The newsletter form contains one short-answer question: Email address.

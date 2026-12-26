@@ -22,6 +22,7 @@ export type LeadPayload = {
   otherLanguage?: string;
   audience?: string;
   childAgeRange?: string;
+  nextProduct?: string;
   newsletterConsent: boolean;
   website?: string;
 };
