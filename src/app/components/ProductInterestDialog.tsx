@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { PRODUCT_CTA_EVENT, featuredProduct, featuredProductStage } from "@/config/featuredProduct";
-import { childAgeRanges, countries, desiredLanguages, submitLead } from "@/services/leads";
+import { audiences, childAgeRanges, countries, desiredLanguages, submitLead } from "@/services/leads";
 import { NewsletterField, NewsletterSelectField, NewsletterSubmitButton } from "@/app/components/site/NewsletterFormFields";
 
 export function ProductInterestDialog() {
@@ -8,6 +8,7 @@ export function ProductInterestDialog() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const [language, setLanguage] = useState(featuredProduct.language);
+  const [audience, setAudience] = useState("");
 
   useEffect(() => {
     const show = () => { setOpen(true); setStatus("idle"); setMessage(""); };
@@ -35,6 +36,7 @@ export function ProductInterestDialog() {
         residenceCountry: String(data.get("residenceCountry") || ""),
         desiredLanguage: language,
         otherLanguage: String(data.get("otherLanguage") || ""),
+        audience,
         childAgeRange: String(data.get("childAgeRange") || ""),
         newsletterConsent: data.get("newsletterConsent") === "on",
         website: String(data.get("website") || ""),
@@ -43,6 +45,7 @@ export function ProductInterestDialog() {
       setMessage("Thanks — your interest has been recorded. We’ll email you when paid preorder opens.");
       form.reset();
       setLanguage(featuredProduct.language);
+      setAudience("");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Something went wrong.");
@@ -65,9 +68,10 @@ export function ProductInterestDialog() {
           <form onSubmit={handleSubmit}>
             <NewsletterField align="left" required name="email" type="email" autoComplete="email" aria-label="Email address" placeholder="Type your email address here" />
             <NewsletterSelectField align="left" required name="residenceCountry" defaultValue="" aria-label="Country of residence"><option value="" disabled>What&apos;s your Country of Residence</option>{countries.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}</NewsletterSelectField>
-            <NewsletterSelectField align="left" required name="desiredLanguage" value={language} onChange={e => setLanguage(e.target.value)} aria-label="Language you want for your child">{desiredLanguages.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>
+            <NewsletterSelectField align="left" required name="desiredLanguage" value={language} onChange={e => setLanguage(e.target.value)} aria-label="Language you want">{desiredLanguages.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>
             {language === "Other" && <NewsletterField align="left" required name="otherLanguage" aria-label="Which language?" placeholder="Which language?" />}
-            <NewsletterSelectField align="left" required name="childAgeRange" defaultValue="" aria-label="Child age range"><option value="" disabled>What&apos;s your Child age range</option>{childAgeRanges.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>
+            <NewsletterSelectField align="left" required name="audience" value={audience} onChange={e => setAudience(e.target.value)} aria-label="Who is this for?"><option value="" disabled>Who is this for?</option>{audiences.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</NewsletterSelectField>
+            {audience !== "" && audience !== "self" && <NewsletterSelectField align="left" required name="childAgeRange" defaultValue="" aria-label="How old are they?"><option value="" disabled>How old are they?</option>{childAgeRanges.map(item => <option key={item}>{item}</option>)}</NewsletterSelectField>}
             <div className="flex flex-col gap-[8px] px-[24px] py-[16px]">
               <label className="flex items-start gap-[12px] font-['Nunito:Regular',sans-serif] text-[length:var(--ara-text-small)] leading-[1.5] text-[#554739]"><input name="newsletterConsent" type="checkbox" className="mt-[4px] size-[20px] accent-[#00a193]" /><span>Also send me Ara stories, resources and general updates. I can unsubscribe at any time.</span></label>
               <p className="font-['Nunito:Regular',sans-serif] text-[length:var(--ara-text-small)] leading-[1.5] text-[#7f694f]">By submitting, you agree to receive updates about this product. General Ara newsletters are sent only if you tick the optional box above.</p>
