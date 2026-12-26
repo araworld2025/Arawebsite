@@ -1208,7 +1208,7 @@ export default function AraLandingPage() {
       <MissionSection />
       <ProductShowcaseSection />
       <RootsSection />
-      <TestimonialSection />
+      {/* Quote section hidden until the quote has a source and permission: <TestimonialSection /> */}
       <NewsletterSection />
       <Footer />
     </div>
