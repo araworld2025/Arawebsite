@@ -1,6 +1,8 @@
 // Shared site footer — logo wordmark, social links, and link columns.
 // Extracted from the Figma desktop/mobile frames (identical apart from the
 // responsive link-column layout below) so both frames render one source of truth.
+import type { ReactNode } from "react";
+import { Mail } from "lucide-react";
 import svgPaths from "./footerSvgPaths";
 
 function Group11() {
@@ -101,7 +103,7 @@ function LogoGroup2() {
 
 function XLogo() {
   return (
-    <div className="h-[24px] relative shrink-0 w-[23.98px]" data-name="X Logo">
+    <div className="relative shrink-0 size-[23px]" data-name="X Logo">
       <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 23.98 24">
         <g id="X Logo">
           <path d={svgPaths.p16d01100} fill="var(--fill-0, #1E1E1E)" id="Icon" />
@@ -113,7 +115,7 @@ function XLogo() {
 
 function LogoInstagram() {
   return (
-    <div className="relative shrink-0 size-[24px]" data-name="Logo Instagram">
+    <div className="relative shrink-0 size-[21px]" data-name="Logo Instagram">
       <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
         <g clipPath="url(#clip0_88_3318)" id="Logo Instagram">
           <path d={svgPaths.p3c382d72} fill="var(--fill-0, #1E1E1E)" id="Icon" />
@@ -128,47 +130,64 @@ function LogoInstagram() {
   );
 }
 
-function LogoYouTube() {
+/** One link in a footer column. Pages are reached by hash (`#about` etc.), see main.tsx. */
+function FooterLink({ href, children }: { href: string; children: string }) {
   return (
-    <div className="relative shrink-0 size-[24px]" data-name="Logo YouTube">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
-        <g clipPath="url(#clip0_88_3288)" id="Logo YouTube">
-          <path d={svgPaths.p13f17d00} fill="var(--fill-0, #1E1E1E)" id="Icon" />
-        </g>
-        <defs>
-          <clipPath id="clip0_88_3288">
-            <rect fill="white" height="24" width="24" />
-          </clipPath>
-        </defs>
-      </svg>
-    </div>
+    <a
+      href={href}
+      className="font-['Inter:Regular',sans-serif] font-normal leading-[1.4] not-italic text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap hover:text-[#00a193] transition-colors"
+    >
+      {children}
+    </a>
   );
 }
 
-function LinkedIn() {
+/** The ara wordmark at its natural footer size (129 × 55), linking home. */
+export function AraLogo() {
   return (
-    <div className="relative shrink-0 size-[24px]" data-name="LinkedIn">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 24 24">
-        <g clipPath="url(#clip0_88_3283)" id="LinkedIn">
-          <path d={svgPaths.p167f5280} fill="var(--fill-0, #1E1E1E)" id="Icon" />
-        </g>
-        <defs>
-          <clipPath id="clip0_88_3283">
-            <rect fill="white" height="24" width="24" />
-          </clipPath>
-        </defs>
-      </svg>
-    </div>
+    <a href="#" aria-label="ara home" className="block h-[54.649px] overflow-clip relative shrink-0 w-[129.079px]" data-name="ara-logo-base">
+      <LogoGroup2 />
+    </a>
   );
 }
 
+/** A social icon; web accounts open in a new tab, the email link does not. */
+function SocialLink({
+  href,
+  label,
+  newTab = true,
+  children,
+}: {
+  href: string;
+  label: string;
+  newTab?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={label} className="flex hover:opacity-70 transition-opacity">
+      {children}
+    </a>
+  );
+}
+
+// The three icons are sized by eye, not to one number: the outlined X is the
+// lightest mark so it gets the most room (23px), the Instagram glyph is a
+// solid-feeling square so it comes down (21px), and the envelope is a wide,
+// short shape drawn at 24px with a slightly lighter line. -mx-px on the
+// envelope cancels the padding inside its box so the gaps between the
+// visible marks read as equal.
 function ButtonList() {
   return (
-    <div className="content-stretch flex gap-[16px] items-center relative shrink-0" data-name="Button List">
-      <XLogo />
-      <LogoInstagram />
-      <LogoYouTube />
-      <LinkedIn />
+    <div className="content-stretch flex gap-[18px] items-center relative shrink-0" data-name="Button List">
+      <SocialLink href="https://x.com/araworlddotkids" label="ara on X">
+        <XLogo />
+      </SocialLink>
+      <SocialLink href="https://www.instagram.com/araworld.kids/" label="ara on Instagram">
+        <LogoInstagram />
+      </SocialLink>
+      <SocialLink href="mailto:araworld2025@gmail.com" label="Email ara" newTab={false}>
+        <Mail className="shrink-0 size-[24px] -mx-px text-[#1e1e1e]" strokeWidth={1.75} />
+      </SocialLink>
     </div>
   );
 }
@@ -176,9 +195,7 @@ function ButtonList() {
 function Title() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-center justify-center min-w-[240px] relative shrink-0 w-[262px]" data-name="Title">
-      <div className="h-[54.649px] overflow-clip relative shrink-0 w-[129.079px]" data-name="ara-logo-base">
-        <LogoGroup2 />
-      </div>
+      <AraLogo />
       <ButtonList />
     </div>
   );
@@ -198,21 +215,8 @@ function TextLinkList() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-center justify-center relative shrink-0 w-[262px]" data-name="Text Link List">
       <Title1 />
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">About Us</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Mission</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">The team</p>
-        </div>
-      </div>
+      <FooterLink href="#about">About Us</FooterLink>
+      <FooterLink href="#mission">Mission</FooterLink>
     </div>
   );
 }
@@ -231,26 +235,8 @@ function TextLinkList1() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-center justify-center relative shrink-0 w-[262px]" data-name="Text Link List">
       <Title2 />
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Free resources</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Blog</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">FAQs</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Roadmap</p>
-        </div>
-      </div>
+      <FooterLink href="#free-resources">Free resources</FooterLink>
+      <FooterLink href="#roadmap">Roadmap</FooterLink>
     </div>
   );
 }
@@ -269,16 +255,7 @@ function TextLinkList2() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-center justify-center relative shrink-0 w-[262px]" data-name="Text Link List">
       <Title3 />
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Privacy Policy</p>
-        </div>
-      </div>
-      <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Text Link List Item">
-        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e1e1e] text-[length:var(--ara-text-body)] whitespace-nowrap">
-          <p className="leading-[1.4]">Refund policy</p>
-        </div>
-      </div>
+      <FooterLink href="#privacy-policy">Privacy Policy</FooterLink>
     </div>
   );
 }
