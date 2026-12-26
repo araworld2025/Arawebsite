@@ -157,7 +157,7 @@ function HeroCopy() {
           [{ text: "to your child" }, { text: ".", className: "text-[#ffbb1d]" }],
         ]}
       />
-      <p className="ara-hero-subcopy [word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] text-center w-full">Beautiful books, learning tools, and cultural experiences designed for African families raising children abroad.</p>
+      <p className="ara-hero-subcopy [word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] text-center w-full">Beautiful books, learning tools, and cultural experiences designed for African families raising children away from home.</p>
       <div className="ara-hero-cta-reveal flex w-full">
         <HeroCtaButton />
       </div>
