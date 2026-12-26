@@ -19,7 +19,7 @@ export const featuredProduct: FeaturedProduct = {
   title: "My First 500 Yoruba Words",
   language: "Yoruba",
   description:
-    "A comprehensive introduction to essential Yoruba vocabulary through simple words, clear visuals, and everyday expressions for children aged 2–8.",
+    "Yoruba words for everyday life: food, family, animals, colours. Each one has a true-to-life picture, the English and a guide to saying it. For ages 2 and up.",
   image: bookImage,
   price: null,
   stage: "interest",

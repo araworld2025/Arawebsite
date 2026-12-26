@@ -249,7 +249,7 @@ export function ComponentsOverview() {
           <ComponentCard
             name="Form Instance 2 — Product interest dialog"
             source="src/app/components/ProductInterestDialog.tsx"
-            description="The lead-capture form that opens as a pop-up when a product call-to-action is clicked. It collects email, country, desired language, and child age range. Both the live pop-up and the inline preview below use the same shared field components."
+            description="The lead-capture form that opens as a pop-up when a product call-to-action is clicked. It collects email, country, desired language, who the book is for, and the child’s age when it is for a child. Both the live pop-up and the inline preview below use the same shared field components."
             preview={
               <div className="flex flex-col gap-6">
                 <div>

@@ -1,9 +1,7 @@
 import { useState } from "react";
 import svgPaths from "./svg-adpljy3te6";
 import familyPhoto from "../../assets/family-photo.png";
-import eranKoProducts from "../../assets/eran-ko-products.png";
 import yorubaBook from "../../assets/yoruba-book.png";
-import yorubaFlipcards from "../../assets/yoruba-flipcards.png";
 import childReading from "../../assets/child-reading.png";
 import kidsReading from "../../assets/kids-reading.png";
 import { activateFeaturedProduct, featuredProductStage } from "@/config/featuredProduct";
@@ -16,6 +14,7 @@ import { HeroInteractionLayer } from "@/app/components/HeroInteraction";
 import { ParallaxRow } from "@/app/components/ParallaxRow";
 import { ScrollRevealGroup, ScrollRevealItem } from "@/app/components/ScrollRevealList";
 import { AFRICAN_COUNTRIES } from "@/data/countries";
+import { ComingNext } from "@/app/components/site/ComingNext";
 import { Footer } from "@/app/components/site/Footer";
 const placeholderImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23e8e4dc'/%3E%3Cpath d='M0 640 300 360l190 180 170-140 540 400H0Z' fill='%23c9c2b5'/%3E%3Ccircle cx='850' cy='230' r='90' fill='%23d6cfc3'/%3E%3C/svg%3E";
 const imgImage75 = childReading;
@@ -24,8 +23,6 @@ const imgImage92 = placeholderImage;
 const imgImage93 = placeholderImage;
 const imgEllipse42 = placeholderImage;
 const imgImage98 = yorubaBook;
-const imgImage97 = eranKoProducts;
-const imgImage99 = yorubaFlipcards;
 const imgImage100 = familyPhoto;
 const imgEllipse28 = placeholderImage;
 const imgRectangle = kidsReading;
@@ -158,7 +155,7 @@ function HeroCopy() {
           [{ text: "to your child." }],
         ]}
       />
-      <p className="ara-hero-subcopy [word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] text-center w-full">Beautiful books, learning tools, and cultural experiences designed for African families raising children abroad.</p>
+      <p className="ara-hero-subcopy [word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] text-center w-full">Everyday words from home, for African families raising children abroad. Our first book is in Yoruba.</p>
       <div className="ara-hero-cta-reveal flex w-full">
         <HeroCtaButton />
       </div>
@@ -401,7 +398,7 @@ function ValueCardPartner() {
         <span className="leading-none">{`Partnering with `}</span>
         <span className="leading-none text-[#628506]">parents</span>
       </p>
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">We stand with families at home, making it simple to pass on language and heritage every day.</p>
+      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">You don’t need perfect Yoruba to start. Pick a word, say it together, use it at dinner.</p>
     </div>
   );
 }
@@ -427,11 +424,11 @@ function ValueCardConfidence() {
         </div>
       </div>
       <p className="[word-break:break-word] font-['DM_Sans:Bold',sans-serif] font-bold leading-[0] min-w-full relative shrink-0 text-[#2d251d] text-[length:var(--ara-text-heading-medium)] tracking-[var(--ara-tracking-heading-medium)] w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none">{`Raising confident, `}</span>
-        <span className="leading-none text-[#e07100]">{`culturally grounded `}</span>
-        <span className="leading-none">children</span>
+        <span className="leading-none">{`Keeping `}</span>
+        <span className="leading-none text-[#e07100]">{`family `}</span>
+        <span className="leading-none">close</span>
       </p>
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">Rooted in where they come from, children grow into their most confident selves - wherever life takes them.</p>
+      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">One more word to share with Grandma. Family words and greetings are in the book.</p>
     </div>
   );
 }
@@ -467,10 +464,10 @@ function ValueCardResources() {
         </div>
       </div>
       <p className="[word-break:break-word] font-['DM_Sans:Bold',sans-serif] font-bold leading-[0] min-w-full relative shrink-0 text-[#2d251d] text-[length:var(--ara-text-heading-medium)] tracking-[var(--ara-tracking-heading-medium)] w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none">{`Providing complete `}</span>
-        <span className="leading-none text-[#058076]">learning resources</span>
+        <span className="leading-none">{`Making beautiful `}</span>
+        <span className="leading-none text-[#058076]">Yoruba books</span>
       </p>
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">From books to toys, games, and more - everything your child needs to learn through play, all in one place.</p>
+      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">Yoruba belongs on the bookshelf too. This is our first book, with more to come.</p>
     </div>
   );
 }
@@ -504,10 +501,10 @@ function ValueCardLanguage() {
         </div>
       </div>
       <p className="[word-break:break-word] font-['DM_Sans:Bold',sans-serif] font-bold leading-[0] min-w-full relative shrink-0 text-[#2d251d] text-[length:var(--ara-text-heading-medium)] tracking-[var(--ara-tracking-heading-medium)] w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none">{`Supporting early `}</span>
-        <span className="leading-none text-[#f43e3c]">language development</span>
+        <span className="leading-none">{`Starting with `}</span>
+        <span className="leading-none text-[#f43e3c]">one small word</span>
       </p>
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">The earlier a child hears their mother tongue, the deeper it takes root - in stories, songs, and everyday play.</p>
+      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-body)] w-[min-content]">One word at breakfast is a start. Try another at bath time, and one more at bed.</p>
     </div>
   );
 }
@@ -530,7 +527,7 @@ function MissionBlock() {
   return (
     <div className="content-stretch flex flex-col gap-[80px] items-center relative shrink-0 w-full">
       <p data-noreveal className="[word-break:break-word] font-['DM_Sans:Bold',sans-serif] font-bold leading-[0] max-w-[800px] relative shrink-0 text-[#2d251d] text-[length:var(--ara-text-display)] text-center tracking-[var(--ara-tracking-display)] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none">On a mission to bring home closer, one product at a time</span>
+        <span className="leading-none">Bringing home closer, one word at a time</span>
         <span className="leading-none text-[#fd9e11]">.</span>
       </p>
       <ValueCardsRow />
@@ -604,10 +601,10 @@ function FeaturedBookInfo() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[23px] items-start max-w-[400px] min-w-[340px] relative">
       <p className="[word-break:break-word] font-['DM_Sans:Black',sans-serif] font-black leading-[0] min-w-full relative shrink-0 text-[#07364a] text-[length:var(--ara-text-heading-xlarge)] tracking-[var(--ara-tracking-heading-xlarge)] w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none">{`My first 500 yoruba `}</span>
-        <span className="leading-none text-[#0099cb]">Book</span>
+        <span className="leading-none">{`My First 500 Yoruba `}</span>
+        <span className="leading-none text-[#0099cb]">Words</span>
       </p>
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-small)] w-[min-content]">A comprehensive introduction to essential Yoruba vocabulary through simple words, clear visuals, and everyday expressions. Crafted for children aged 2–8.</p>
+      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-small)] w-[min-content]">Yoruba words for everyday life: food, family, animals, colours. Each one has a true-to-life picture, the English and a guide to saying it. For ages 2 and up.</p>
       <FeaturedBookCtaGrid />
     </div>
   );
@@ -628,100 +625,12 @@ function FeaturedBookRow() {
   );
 }
 
-function FlipcardHeading() {
-  return (
-    <div className="content-stretch flex gap-[15px] items-center relative shrink-0">
-      <p className="[word-break:break-word] font-['DM_Sans:Black',sans-serif] font-black leading-[0] relative shrink-0 text-[#79a200] text-[length:var(--ara-text-zero)] tracking-[var(--ara-tracking-stat)] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none text-[length:var(--ara-text-heading-large)]">Flipcard</span>
-        <span className="leading-none text-[#fd9e11] text-[length:var(--ara-text-heading-large)]">.</span>
-      </p>
-    </div>
-  );
-}
-
-function FlipcardInfo() {
-  return (
-    <div className="content-stretch flex flex-col gap-[19px] items-start relative shrink-0 w-full">
-      <FlipcardHeading />
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-small)] w-[min-content]">My First 500 Yoruba Words introduces children to essential Yoruba vocabulary through simple words.</p>
-    </div>
-  );
-}
-
-function FlipcardCard() {
-  return (
-    <div className="content-stretch flex flex-col h-[260px] items-start p-[24px] relative shrink-0 w-[313px]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 313 260' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(8.2 13.45 -17.561 10.706 128 115.96)'><stop stop-color='rgba(252,255,229,1)' offset='0.61058'/><stop stop-color='rgba(252,255,229,0)' offset='1'/></radialGradient></defs></svg>\")" }}>
-      <FlipcardInfo />
-    </div>
-  );
-}
-
-function PosterHeading() {
-  return (
-    <div className="content-stretch flex gap-[15px] items-center relative shrink-0">
-      <p className="[word-break:break-word] font-['DM_Sans:Black',sans-serif] font-black leading-[0] relative shrink-0 text-[#79a200] text-[length:var(--ara-text-zero)] tracking-[var(--ara-tracking-stat)] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <span className="leading-none text-[length:var(--ara-text-heading-large)]">Poster</span>
-        <span className="leading-none text-[#fd9e11] text-[length:var(--ara-text-heading-large)]">.</span>
-      </p>
-    </div>
-  );
-}
-
-function PosterInfo() {
-  return (
-    <div className="content-stretch flex flex-col gap-[19px] items-start relative shrink-0 w-full">
-      <PosterHeading />
-      <p className="[word-break:break-word] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-full relative shrink-0 text-[#554739] text-[length:var(--ara-text-small)] w-[min-content]">My First 500 Yoruba Words introduces children to essential Yoruba vocabulary through simple words.</p>
-    </div>
-  );
-}
-
-function PosterCard() {
-  return (
-    <div className="content-stretch flex flex-col h-[260px] items-start p-[24px] relative shrink-0 w-[313px]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 313 260' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(8.2 13.45 -17.561 10.706 128 115.96)'><stop stop-color='rgba(239,254,251,1)' offset='0.61058'/><stop stop-color='rgba(239,254,251,0)' offset='1'/></radialGradient></defs></svg>\")" }}>
-      <PosterInfo />
-    </div>
-  );
-}
-
-function SeriesCardsRow() {
-  return (
-    <div className="content-center flex flex-wrap gap-[24px] items-center relative shrink-0 w-full">
-      <div className="bg-[#fcffe5] content-stretch flex flex-[1_0_0] gap-[11px] items-start min-w-[350px] overflow-clip relative rounded-[8px]">
-        <div className="absolute bottom-0 h-[260px] right-0 w-[400px]" data-name="image 97">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage97} />
-        </div>
-        <FlipcardCard />
-        <p className="-translate-x-1/2 [word-break:break-word] absolute bottom-[3592.5%] font-['Inter:Semi_Bold',sans-serif] font-semibold leading-[1.2] left-[calc(50%+685px)] not-italic text-[length:var(--ara-text-lead)] text-center text-white top-[-3503.13%] w-[81px]">Explore</p>
-      </div>
-      <div className="bg-[#effefb] content-stretch flex flex-[1_0_0] gap-[11px] items-start min-w-[350px] overflow-clip relative rounded-[8px]">
-        <div className="absolute bottom-0 h-[260px] right-0 w-[400px]" data-name="image 97">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage99} />
-        </div>
-        <PosterCard />
-        <p className="-translate-x-1/2 [word-break:break-word] absolute bottom-[3592.5%] font-['Inter:Semi_Bold',sans-serif] font-semibold leading-[1.2] left-[calc(50%+685px)] not-italic text-[length:var(--ara-text-lead)] text-center text-white top-[-3503.13%] w-[81px]">Explore</p>
-      </div>
-    </div>
-  );
-}
-
-function SeriesSubsection() {
-  return (
-    <div className="relative shrink-0 w-full">
-      <div className="content-stretch flex flex-col gap-[17px] items-start px-[24px] relative size-full">
-        <p className="[word-break:break-word] font-['Nunito:SemiBold',sans-serif] font-semibold leading-[1.5] relative shrink-0 text-[#554739] text-[length:var(--ara-text-small)] tracking-[var(--ara-tracking-eyebrow)] w-full">{`MORE ON THESE SERIES >>`}</p>
-        <SeriesCardsRow />
-      </div>
-    </div>
-  );
-}
-
 function NewReleaseBadge() {
   return (
     <div className="absolute bg-[#dcfe58] h-[29px] left-[48px] max-w-[396px] rounded-[11px] top-[-12px] w-[150px]">
       <div className="flex flex-row items-center justify-center max-w-[inherit] size-full">
         <div className="content-stretch flex items-center justify-center max-w-[inherit] px-[43px] py-[23px] relative size-full">
-          <p className="[word-break:break-word] font-['Inter:Semi_Bold',sans-serif] font-semibold leading-[normal] not-italic relative shrink-0 text-[#4f690b] text-[length:var(--ara-text-body)] whitespace-nowrap">NEW RELEASE!</p>
+          <p className="[word-break:break-word] font-['Inter:Semi_Bold',sans-serif] font-semibold leading-[normal] not-italic relative shrink-0 text-[#4f690b] text-[length:var(--ara-text-body)] whitespace-nowrap">COMING SOON!</p>
         </div>
       </div>
     </div>
@@ -734,7 +643,7 @@ function ProductShowcaseWrapper() {
       <NewProductBanner />
       <div className="bg-gradient-to-b content-stretch flex flex-col from-[#f0faff] from-[86.417%] items-start max-w-[1240px] pb-[24px] relative rounded-[16px] shrink-0 to-[101.87%] to-white w-full">
         <FeaturedBookRow />
-        <SeriesSubsection />
+        <ComingNext />
         <NewReleaseBadge />
       </div>
     </div>
@@ -825,7 +734,7 @@ function RootsBullet2() {
   return (
     <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full">
       <RootsBulletMarker2 />
-      <p className="[word-break:break-word] flex-[1_0_0] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-px relative text-[#554739] text-[length:var(--ara-text-body)]">Children who know their roots grow up with a deeper sense of self - and that confidence shows everywhere.</p>
+      <p className="[word-break:break-word] flex-[1_0_0] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-px relative text-[#554739] text-[length:var(--ara-text-body)]">We want every child to know where their family comes from, and to have the words for it.</p>
     </div>
   );
 }
@@ -879,7 +788,7 @@ function RootsBullet4() {
   return (
     <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full">
       <RootsBulletMarker4 />
-      <p className="[word-break:break-word] flex-[1_0_0] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-px relative text-[#554739] text-[length:var(--ara-text-body)]">ara brings the songs, stories, and rituals of home into daily life - making culture something they live, not just learn.</p>
+      <p className="[word-break:break-word] flex-[1_0_0] font-['Nunito:Regular',sans-serif] font-normal leading-[1.5] min-w-px relative text-[#554739] text-[length:var(--ara-text-body)]">Learning it too? Good. Learn it together.</p>
     </div>
   );
 }
@@ -1208,7 +1117,7 @@ export default function AraLandingPage() {
       <MissionSection />
       <ProductShowcaseSection />
       <RootsSection />
-      <TestimonialSection />
+      {/* Quote section hidden until the quote has a source and permission: <TestimonialSection /> */}
       <NewsletterSection />
       <Footer />
     </div>
